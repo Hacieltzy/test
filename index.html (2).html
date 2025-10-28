@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoodteqPH Attendance System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #ffb300, #ff8a00);
+            --light-bg: #f8f9fa;
+            --card-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .welcome-screen, .login-screen, .dashboard {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            transition: var(--transition);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Welcome Screen Styles */
+        .welcome-screen {
+            background: var(--primary-gradient);
+            color: white;
+            text-align: center;
+        }
+        
+        .logo-container {
+            margin-bottom: 2rem;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .logo-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .welcome-text {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-get-started {
+            background: white;
+            color: #ff8a00;
+            border: none;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-get-started:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Login Screen Styles */
+        .login-screen {
+            background-color: white;
+        }
+        
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            transition: var(--transition);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-subtitle {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: #ffb300;
+            box-shadow: 0 0 0 0.25rem rgba(255, 179, 0, 0.25);
+        }
+        
+        .btn-login {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-weight: 600;
+            width: 100%;
+            transition: var(--transition);
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 138, 0, 0.3);
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .create-account-link {
+            color: #ff8a00;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .create-account-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            background-color: var(--light-bg);
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+        
+        .dashboard-title {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            overflow: hidden;
+        }
+        
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .dashboard-content {
+            width: 100%;
+            max-width: 1200px;
+        }
+        
+        .attendance-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+        
+        .attendance-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+        
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+        
+        .time-btn {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            width: 100%;
+            transition: var(--transition);
+            margin-bottom: 1.5rem;
+        }
+        
+        .time-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 138, 0, 0.3);
+        }
+        
+        .time-btn:disabled {
+            background: #e0e0e0;
+            color: #999;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .today-log {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+        
+        .log-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .log-item:last-child {
+            border-bottom: none;
+        }
+        
+        .log-label {
+            color: #666;
+        }
+        
+        .log-value {
+            font-weight: 500;
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            padding: 2rem;
+            overflow-x: auto;
+        }
+        
+        .table-title {
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .btn-export {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .btn-export:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 138, 0, 0.3);
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table th {
+            background-color: #f8f9fa;
+            color: #555;
+            font-weight: 600;
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .date-range-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .date-input-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .date-input-group label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .btn-filter {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+            align-self: flex-end;
+            height: fit-content;
+        }
+        
+        .btn-filter:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 138, 0, 0.3);
+        }
+        
+        /* Overtime Section */
+        .overtime-approval {
+            margin-top: 0.5rem;
+        }
+        
+        .approval-select {
+            width: 100%;
+            padding: 0.5rem;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .overtime-task {
+            width: 100%;
+            padding: 0.5rem;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+            font-size: 0.85rem;
+            resize: vertical;
+            min-height: 60px;
+        }
+        
+        /* Delete Button */
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+        
+        .btn-delete:hover {
+            background: #c82333;
+            transform: translateY(-1px);
+        }
+        
+        /* Summary Section */
+        .summary-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .summary-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            padding: 1.5rem;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .summary-title {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        /* Profile Picture Upload */
+        .profile-upload {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .profile-upload input {
+            display: none;
+        }
+        
+        .profile-upload-label {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        .profile-upload-label:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 138, 0, 0.3);
+        }
+        
+        /* Logout Button */
+        .btn-logout {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+            margin-left: 1rem;
+        }
+        
+        .btn-logout:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        /* Time Buttons */
+        .time-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .time-btn-small {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .time-btn-small:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 138, 0, 0.3);
+        }
+        
+        .time-btn-small:disabled {
+            background: #e0e0e0;
+            color: #999;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn-save {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .btn-save:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .welcome-text {
+                font-size: 2rem;
+            }
+            
+            .login-container {
+                padding: 2rem;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .table-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .attendance-card {
+                padding: 1.5rem;
+            }
+            
+            .date-range-container {
+                flex-direction: column;
+            }
+            
+            .btn-filter {
+                align-self: stretch;
+            }
+            
+            .time-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            transition: var(--transition);
+            transform: translateX(150%);
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: #28a745;
+        }
+        
+        .notification.error {
+            background: #dc3545;
+        }
+        
+        /* Logo Styles */
+        .company-logo {
+            max-height: 60px;
+            margin-bottom: 1rem;
+        }
+        
+        .cdesa-logo {
+            max-height: 40px;
+            margin-left: 1rem;
+        }
+        
+        .time-display {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="logo-container">
+            <img src="https://via.placeholder.com/300x100/ffb300/ffffff?text=WoodteqPH" alt="WoodteqPH Logo" class="company-logo">
+            <div class="logo-icon">
+                <i class="fas fa-business-time"></i>
+            </div>
+            <div class="logo">WoodteqPH</div>
+        </div>
+        <h1 class="welcome-text">Welcome to WoodteqPH Attendance System</h1>
+        <button class="btn-get-started" id="getStartedBtn">Get Started</button>
+    </div>
+    
+    <!-- Login Screen -->
+    <div class="login-screen hidden" id="loginScreen">
+        <div class="login-container fade-in">
+            <div class="login-header">
+                <img src="https://via.placeholder.com/250x80/ffb300/ffffff?text=WoodteqPH" alt="WoodteqPH Logo" class="company-logo">
+                <h2 class="login-title">Welcome Back</h2>
+                <p class="login-subtitle">Sign in to your account</p>
+            </div>
+            <form id="loginForm">
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="username" placeholder="Username" required>
+                </div>
+                <div class="mb-3">
+                    <input type="password" class="form-control" id="password" placeholder="Password" required>
+                </div>
+                <div class="profile-upload">
+                    <label for="profilePicture" class="profile-upload-label">
+                        <i class="fas fa-camera me-2"></i>Upload Profile Picture
+                    </label>
+                    <input type="file" id="profilePicture" accept="image/*">
+                </div>
+                <button type="submit" class="btn-login">Sign In</button>
+            </form>
+            <div class="login-footer">
+                <p>Your attendance data will be securely stored</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dashboard -->
+    <div class="dashboard hidden" id="dashboard">
+        <div class="dashboard-header">
+            <div class="d-flex align-items-center">
+                <img src="https://via.placeholder.com/250x80/ffb300/ffffff?text=WoodteqPH" alt="WoodteqPH Logo" class="company-logo">
+                <img id="cdesaLogo" src="" alt="Cdesa Logo" class="cdesa-logo hidden">
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">
+                    <!-- Profile picture will be displayed here -->
+                </div>
+                <div>
+                    <div class="user-name" id="userName">User</div>
+                    <div class="user-role">Employee</div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </button>
+            </div>
+        </div>
+        
+        <div class="dashboard-content">
+            <!-- Filter Section -->
+            <div class="filter-section fade-in">
+                <h3 class="filter-title">
+                    <i class="fas fa-filter"></i> Filter Attendance Records
+                </h3>
+                <div class="date-range-container">
+                    <div class="date-input-group">
+                        <label for="startDate">From Date</label>
+                        <input type="date" class="form-control" id="startDate">
+                    </div>
+                    <div class="date-input-group">
+                        <label for="endDate">To Date</label>
+                        <input type="date" class="form-control" id="endDate">
+                    </div>
+                    <button class="btn-filter" id="applyFilterBtn">
+                        <i class="fas fa-filter me-2"></i>Apply Filter
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Summary Section -->
+            <div class="summary-section fade-in">
+                <div class="summary-card">
+                    <div class="summary-title">Total Regular Hours</div>
+                    <div class="summary-value" id="totalRegularHours">0 hrs</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-title">Total Overtime Hours</div>
+                    <div class="summary-value" id="totalOvertimeHours">0 hrs</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-title">Days Worked</div>
+                    <div class="summary-value" id="daysWorked">0</div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="attendance-card fade-in">
+                        <h3 class="card-title">Today's Attendance</h3>
+                        <div class="time-buttons">
+                            <button class="time-btn-small" id="morningInBtn">Morning In</button>
+                            <button class="time-btn-small" id="morningOutBtn">Morning Out</button>
+                            <button class="time-btn-small" id="afternoonInBtn">Afternoon In</button>
+                            <button class="time-btn-small" id="afternoonOutBtn">Afternoon Out</button>
+                            <button class="time-btn-small" id="overtimeInBtn">Overtime In</button>
+                            <button class="time-btn-small" id="overtimeOutBtn">Overtime Out</button>
+                        </div>
+                        <div class="today-log">
+                            <div class="log-item">
+                                <span class="log-label">Morning In:</span>
+                                <span class="log-value time-display" id="morningInValue">--:--</span>
+                            </div>
+                            <div class="log-item">
+                                <span class="log-label">Morning Out:</span>
+                                <span class="log-value time-display" id="morningOutValue">--:--</span>
+                            </div>
+                            <div class="log-item">
+                                <span class="log-label">Afternoon In:</span>
+                                <span class="log-value time-display" id="afternoonInValue">--:--</span>
+                            </div>
+                            <div class="log-item">
+                                <span class="log-label">Afternoon Out:</span>
+                                <span class="log-value time-display" id="afternoonOutValue">--:--</span>
+                            </div>
+                            <div class="log-item">
+                                <span class="log-label">Overtime In:</span>
+                                <span class="log-value time-display" id="overtimeInValue">--:--</span>
+                            </div>
+                            <div class="log-item">
+                                <span class="log-label">Overtime Out:</span>
+                                <span class="log-value time-display" id="overtimeOutValue">--:--</span>
+                            </div>
+                            <div class="log-item">
+                                <span class="log-label">Total Hours:</span>
+                                <span class="log-value time-display" id="totalHoursValue">--:--</span>
+                            </div>
+                            <div class="log-item">
+                                <span class="log-label">Overtime:</span>
+                                <span class="log-value time-display" id="overtimeValue">--:--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="attendance-card fade-in">
+                        <h3 class="card-title">Overtime Log</h3>
+                        <div class="today-log">
+                            <div class="log-item">
+                                <span class="log-label">Approved by:</span>
+                                <select class="approval-select" id="overtimeApproval">
+                                    <option value="Pending">Pending</option>
+                                    <option value="Approved by Ma'am Joyce">Approved by Ma'am Joyce</option>
+                                    <option value="Approved by Sir Ariel">Approved by Sir Ariel</option>
+                                </select>
+                            </div>
+                            <div class="log-item">
+                                <span class="log-label">Task Description:</span>
+                                <textarea class="overtime-task" id="overtimeTask" placeholder="Describe the task completed during overtime"></textarea>
+                            </div>
+                            <button class="btn-save" id="saveOvertimeBtn">
+                                <i class="fas fa-save me-2"></i>Save Overtime Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="table-container fade-in">
+                <div class="table-title">
+                    <h3>Attendance History</h3>
+                    <button class="btn-export" id="exportBtn">
+                        <i class="fas fa-file-excel me-2"></i>Export to Excel
+                    </button>
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Morning In</th>
+                            <th>Morning Out</th>
+                            <th>Afternoon In</th>
+                            <th>Afternoon Out</th>
+                            <th>Overtime In</th>
+                            <th>Overtime Out</th>
+                            <th>Total Hours</th>
+                            <th>Overtime</th>
+                            <th>Approval</th>
+                            <th>Task</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody">
+                        <!-- Table rows will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SheetJS for Excel export -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    
+    <script>
+        // DOM Elements
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const loginScreen = document.getElementById('loginScreen');
+        const dashboard = document.getElementById('dashboard');
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        const loginForm = document.getElementById('loginForm');
+        const exportBtn = document.getElementById('exportBtn');
+        const attendanceTableBody = document.getElementById('attendanceTableBody');
+        const applyFilterBtn = document.getElementById('applyFilterBtn');
+        const startDateInput = document.getElementById('startDate');
+        const endDateInput = document.getElementById('endDate');
+        const totalRegularHours = document.getElementById('totalRegularHours');
+        const totalOvertimeHours = document.getElementById('totalOvertimeHours');
+        const daysWorked = document.getElementById('daysWorked');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userName = document.getElementById('userName');
+        const userAvatar = document.getElementById('userAvatar');
+        const profilePictureInput = document.getElementById('profilePicture');
+        const overtimeApproval = document.getElementById('overtimeApproval');
+        const overtimeTask = document.getElementById('overtimeTask');
+        const notification = document.getElementById('notification');
+        const cdesaLogo = document.getElementById('cdesaLogo');
+        const saveOvertimeBtn = document.getElementById('saveOvertimeBtn');
+        
+        // Time button elements
+        const morningInBtn = document.getElementById('morningInBtn');
+        const morningOutBtn = document.getElementById('morningOutBtn');
+        const afternoonInBtn = document.getElementById('afternoonInBtn');
+        const afternoonOutBtn = document.getElementById('afternoonOutBtn');
+        const overtimeInBtn = document.getElementById('overtimeInBtn');
+        const overtimeOutBtn = document.getElementById('overtimeOutBtn');
+        
+        // Time display elements
+        const morningInValue = document.getElementById('morningInValue');
+        const morningOutValue = document.getElementById('morningOutValue');
+        const afternoonInValue = document.getElementById('afternoonInValue');
+        const afternoonOutValue = document.getElementById('afternoonOutValue');
+        const overtimeInValue = document.getElementById('overtimeInValue');
+        const overtimeOutValue = document.getElementById('overtimeOutValue');
+        const totalHoursValue = document.getElementById('totalHoursValue');
+        const overtimeValue = document.getElementById('overtimeValue');
+        
+        // State variables
+        let currentUser = null;
+        let attendanceData = [];
+        let filteredData = [];
+        let todayRecord = null;
+        
+        // Initialize the app
+        function init() {
+            // Set default date range (last 7 days)
+            const endDate = new Date();
+            const startDate = new Date();
+            startDate.setDate(startDate.getDate() - 7);
+            
+            startDateInput.value = formatDateForInput(startDate);
+            endDateInput.value = formatDateForInput(endDate);
+            
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showDashboard();
+            }
+            
+            // Event listeners
+            getStartedBtn.addEventListener('click', showLoginScreen);
+            loginForm.addEventListener('submit', handleLogin);
+            exportBtn.addEventListener('click', exportToExcel);
+            applyFilterBtn.addEventListener('click', applyDateFilter);
+            logoutBtn.addEventListener('click', handleLogout);
+            profilePictureInput.addEventListener('change', handleProfilePictureUpload);
+            saveOvertimeBtn.addEventListener('click', saveOvertimeDetails);
+            
+            // Time button event listeners
+            morningInBtn.addEventListener('click', () => recordTime('morningIn'));
+            morningOutBtn.addEventListener('click', () => recordTime('morningOut'));
+            afternoonInBtn.addEventListener('click', () => recordTime('afternoonIn'));
+            afternoonOutBtn.addEventListener('click', () => recordTime('afternoonOut'));
+            overtimeInBtn.addEventListener('click', () => recordTime('overtimeIn'));
+            overtimeOutBtn.addEventListener('click', () => recordTime('overtimeOut'));
+        }
+        
+        // Save user info to localStorage
+        function saveUserData(username, data) {
+            localStorage.setItem(username, JSON.stringify(data));
+        }
+
+        // Load user info
+        function loadUserData(username) {
+            const storedData = localStorage.getItem(username);
+            return storedData ? JSON.parse(storedData) : null;
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Show login screen
+        function showLoginScreen() {
+            welcomeScreen.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+        }
+        
+        // Handle login form submission
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Check if user exists
+            const userData = loadUserData(username);
+            
+            if (userData && userData.password === password) {
+                // Set current user
+                currentUser = {
+                    id: userData.id,
+                    username: username,
+                    name: userData.name,
+                    email: userData.email,
+                    profilePicture: userData.profilePicture
+                };
+                
+                // Handle profile picture if uploaded
+                if (profilePictureInput.files.length > 0) {
+                    const file = profilePictureInput.files[0];
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        currentUser.profilePicture = e.target.result;
+                        saveUserData(username, {
+                            ...userData,
+                            profilePicture: e.target.result
+                        });
+                        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                        showDashboard();
+                        showNotification('Welcome back, ' + username + '!');
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    showDashboard();
+                    showNotification('Welcome back, ' + username + '!');
+                }
+            } else {
+                // Create new user
+                currentUser = {
+                    id: generateUserId(),
+                    username: username,
+                    name: username,
+                    email: `${username}@woodteqph.com`,
+                    profilePicture: null
+                };
+                
+                // Handle profile picture if uploaded
+                if (profilePictureInput.files.length > 0) {
+                    const file = profilePictureInput.files[0];
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        currentUser.profilePicture = e.target.result;
+                        saveUserData(username, {
+                            id: currentUser.id,
+                            username: username,
+                            name: username,
+                            email: `${username}@woodteqph.com`,
+                            password: password,
+                            profilePicture: e.target.result,
+                            attendance: []
+                        });
+                        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                        showDashboard();
+                        showNotification('Account created successfully!');
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    saveUserData(username, {
+                        id: currentUser.id,
+                        username: username,
+                        name: username,
+                        email: `${username}@woodteqph.com`,
+                        password: password,
+                        profilePicture: null,
+                        attendance: []
+                    });
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    showDashboard();
+                    showNotification('Account created successfully!');
+                }
+            }
+        }
+        
+        // Load user's attendance data
+        function loadUserAttendance() {
+            const userData = loadUserData(currentUser.username);
+            if (userData) {
+                attendanceData = userData.attendance || [];
+                filteredData = [...attendanceData];
+                populateAttendanceTable();
+                updateSummary();
+                updateTodayStatus();
+            }
+        }
+        
+        // Update today's status
+        function updateTodayStatus() {
+            const today = new Date().toISOString().split('T')[0];
+            todayRecord = attendanceData.find(record => record.date === today);
+            
+            if (todayRecord) {
+                // Update time displays
+                morningInValue.textContent = todayRecord.morningIn || '--:--';
+                morningOutValue.textContent = todayRecord.morningOut || '--:--';
+                afternoonInValue.textContent = todayRecord.afternoonIn || '--:--';
+                afternoonOutValue.textContent = todayRecord.afternoonOut || '--:--';
+                overtimeInValue.textContent = todayRecord.overtimeIn || '--:--';
+                overtimeOutValue.textContent = todayRecord.overtimeOut || '--:--';
+                totalHoursValue.textContent = todayRecord.totalHours || '--:--';
+                overtimeValue.textContent = todayRecord.overtime || '--:--';
+                
+                // Update overtime details
+                if (todayRecord.approval) {
+                    overtimeApproval.value = todayRecord.approval;
+                }
+                if (todayRecord.task) {
+                    overtimeTask.value = todayRecord.task;
+                }
+                
+                // Update button states
+                updateButtonStates();
+            } else {
+                // Reset all displays
+                morningInValue.textContent = '--:--';
+                morningOutValue.textContent = '--:--';
+                afternoonInValue.textContent = '--:--';
+                afternoonOutValue.textContent = '--:--';
+                overtimeInValue.textContent = '--:--';
+                overtimeOutValue.textContent = '--:--';
+                totalHoursValue.textContent = '--:--';
+                overtimeValue.textContent = '--:--';
+                
+                // Reset overtime details
+                overtimeApproval.value = 'Pending';
+                overtimeTask.value = '';
+                
+                // Enable all buttons
+                resetButtonStates();
+            }
+        }
+        
+        // Update button states based on current record
+        function updateButtonStates() {
+            if (!todayRecord) return;
+            
+            morningInBtn.disabled = !!todayRecord.morningIn;
+            morningOutBtn.disabled = !todayRecord.morningIn || !!todayRecord.morningOut;
+            afternoonInBtn.disabled = !todayRecord.morningOut || !!todayRecord.afternoonIn;
+            afternoonOutBtn.disabled = !todayRecord.afternoonIn || !!todayRecord.afternoonOut;
+            overtimeInBtn.disabled = !todayRecord.afternoonOut || !!todayRecord.overtimeIn;
+            overtimeOutBtn.disabled = !todayRecord.overtimeIn || !!todayRecord.overtimeOut;
+        }
+        
+        // Reset all button states
+        function resetButtonStates() {
+            morningInBtn.disabled = false;
+            morningOutBtn.disabled = true;
+            afternoonInBtn.disabled = true;
+            afternoonOutBtn.disabled = true;
+            overtimeInBtn.disabled = true;
+            overtimeOutBtn.disabled = true;
+        }
+        
+        // Record time for different periods
+        function recordTime(period) {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            // Create today's record if it doesn't exist
+            const today = new Date().toISOString().split('T')[0];
+            if (!todayRecord) {
+                todayRecord = {
+                    date: today,
+                    morningIn: '',
+                    morningOut: '',
+                    afternoonIn: '',
+                    afternoonOut: '',
+                    overtimeIn: '',
+                    overtimeOut: '',
+                    totalHours: '',
+                    overtime: '',
+                    approval: 'Pending',
+                    task: ''
+                };
+                attendanceData.unshift(todayRecord);
+                filteredData.unshift(todayRecord);
+            }
+            
+            // Update the specific time period
+            todayRecord[period] = timeString;
+            
+            // Update the display
+            document.getElementById(`${period}Value`).textContent = timeString;
+            
+            // Calculate total hours and overtime if all times are recorded
+            calculateTotalHours();
+            
+            // Update button states
+            updateButtonStates();
+            
+            // Save data
+            saveAttendanceData();
+            
+            showNotification(`${period.replace(/([A-Z])/g, ' $1')} recorded at ${timeString}`);
+        }
+        
+        // Calculate total hours and overtime
+        function calculateTotalHours() {
+            if (!todayRecord) return;
+            
+            let totalMinutes = 0;
+            let overtimeMinutes = 0;
+            
+            // Calculate morning hours
+            if (todayRecord.morningIn && todayRecord.morningOut) {
+                const morningMinutes = calculateTimeDifference(todayRecord.morningIn, todayRecord.morningOut);
+                totalMinutes += morningMinutes;
+            }
+            
+            // Calculate afternoon hours
+            if (todayRecord.afternoonIn && todayRecord.afternoonOut) {
+                const afternoonMinutes = calculateTimeDifference(todayRecord.afternoonIn, todayRecord.afternoonOut);
+                totalMinutes += afternoonMinutes;
+            }
+            
+            // Calculate overtime hours
+            if (todayRecord.overtimeIn && todayRecord.overtimeOut) {
+                const overtimeMinutes = calculateTimeDifference(todayRecord.overtimeIn, todayRecord.overtimeOut);
+                totalMinutes += overtimeMinutes;
+                overtimeMinutes = overtimeMinutes; // Overtime is separate
+            }
+            
+            // Convert minutes to hours and minutes
+            const totalHours = Math.floor(totalMinutes / 60);
+            const totalMins = totalMinutes % 60;
+            const overtimeHours = Math.floor(overtimeMinutes / 60);
+            const overtimeMins = overtimeMinutes % 60;
+            
+            // Update display
+            todayRecord.totalHours = `${totalHours}h ${totalMins}m`;
+            todayRecord.overtime = `${overtimeHours}h ${overtimeMins}m`;
+            
+            totalHoursValue.textContent = todayRecord.totalHours;
+            overtimeValue.textContent = todayRecord.overtime;
+        }
+        
+        // Calculate time difference in minutes
+        function calculateTimeDifference(startTime, endTime) {
+            const start = new Date(`2000-01-01T${startTime}`);
+            const end = new Date(`2000-01-01T${endTime}`);
+            
+            // Handle case where end time is after midnight
+            if (end < start) {
+                end.setDate(end.getDate() + 1);
+            }
+            
+            return Math.floor((end - start) / (1000 * 60));
+        }
+        
+        // Save overtime details
+        function saveOvertimeDetails() {
+            if (!todayRecord) {
+                showNotification('Please record your attendance first', 'error');
+                return;
+            }
+            
+            todayRecord.approval = overtimeApproval.value;
+            todayRecord.task = overtimeTask.value;
+            
+            saveAttendanceData();
+            populateAttendanceTable();
+            
+            showNotification('Overtime details saved successfully!');
+        }
+        
+        // Save attendance data
+        function saveAttendanceData() {
+            const userData = loadUserData(currentUser.username);
+            if (userData) {
+                userData.attendance = attendanceData;
+                saveUserData(currentUser.username, userData);
+            }
+        }
+        
+        // Generate a unique user ID
+        function generateUserId() {
+            return 'user_' + Math.random().toString(36).substr(2, 9);
+        }
+        
+        // Show dashboard
+        function showDashboard() {
+            loginScreen.classList.add('hidden');
+            dashboard.classList.remove('hidden');
+            
+            // Update user info
+            userName.textContent = currentUser.username;
+            
+            // Update profile picture
+            if (currentUser.profilePicture) {
+                userAvatar.innerHTML = `<img src="${currentUser.profilePicture}" alt="Profile Picture">`;
+            } else {
+                userAvatar.textContent = currentUser.username.charAt(0).toUpperCase();
+            }
+            
+            // Show Cdesa logo if username is "Cdesa"
+            if (currentUser.username.toLowerCase() === 'cdesa') {
+                cdesaLogo.src = 'https://via.placeholder.com/150x50/4a86e8/ffffff?text=Cdesa';
+                cdesaLogo.classList.remove('hidden');
+            } else {
+                cdesaLogo.classList.add('hidden');
+            }
+            
+            // Load user's attendance data
+            loadUserAttendance();
+            
+            // Add fade-in animation to dashboard elements
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => {
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                }, 100);
+            });
+        }
+        
+        // Apply date filter
+        function applyDateFilter() {
+            const startDate = new Date(startDateInput.value);
+            const endDate = new Date(endDateInput.value);
+            
+            if (startDate > endDate) {
+                showNotification('Start date cannot be after end date', 'error');
+                return;
+            }
+            
+            filteredData = attendanceData.filter(record => {
+                const recordDate = new Date(record.date);
+                return recordDate >= startDate && recordDate <= endDate;
+            });
+            
+            populateAttendanceTable();
+            updateSummary();
+            showNotification('Filter applied successfully!');
+        }
+        
+        // Update summary section
+        function updateSummary() {
+            let totalRegularMinutes = 0;
+            let totalOvertimeMinutes = 0;
+            let uniqueDays = new Set();
+            
+            filteredData.forEach(record => {
+                if (record.totalHours) {
+                    // Parse total hours and minutes
+                    const totalMatch = record.totalHours.match(/(\d+)h\s*(\d+)m/);
+                    if (totalMatch) {
+                        totalRegularMinutes += parseInt(totalMatch[1]) * 60 + parseInt(totalMatch[2]);
+                    }
+                }
+                
+                if (record.overtime) {
+                    // Parse overtime hours and minutes
+                    const overtimeMatch = record.overtime.match(/(\d+)h\s*(\d+)m/);
+                    if (overtimeMatch) {
+                        totalOvertimeMinutes += parseInt(overtimeMatch[1]) * 60 + parseInt(overtimeMatch[2]);
+                    }
+                }
+                
+                uniqueDays.add(record.date);
+            });
+            
+            // Convert minutes to hours and minutes
+            const totalRegularHours = Math.floor(totalRegularMinutes / 60);
+            const totalRegularMins = totalRegularMinutes % 60;
+            const totalOvertimeHours = Math.floor(totalOvertimeMinutes / 60);
+            const totalOvertimeMins = totalOvertimeMinutes % 60;
+            
+            totalRegularHours.textContent = `${totalRegularHours}h ${totalRegularMins}m`;
+            totalOvertimeHours.textContent = `${totalOvertimeHours}h ${totalOvertimeMins}m`;
+            daysWorked.textContent = uniqueDays.size;
+        }
+        
+        // Populate attendance table
+        function populateAttendanceTable() {
+            attendanceTableBody.innerHTML = '';
+            
+            if (filteredData.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td colspan="12" class="text-center py-4 text-muted">No attendance records found</td>`;
+                attendanceTableBody.appendChild(row);
+                return;
+            }
+            
+            filteredData.forEach((record, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${formatDate(record.date)}</td>
+                    <td>${record.morningIn || '--:--'}</td>
+                    <td>${record.morningOut || '--:--'}</td>
+                    <td>${record.afternoonIn || '--:--'}</td>
+                    <td>${record.afternoonOut || '--:--'}</td>
+                    <td>${record.overtimeIn || '--:--'}</td>
+                    <td>${record.overtimeOut || '--:--'}</td>
+                    <td>${record.totalHours || '--:--'}</td>
+                    <td>${record.overtime || '--:--'}</td>
+                    <td>${record.approval || 'Pending'}</td>
+                    <td>${record.task || '-'}</td>
+                    <td>
+                        <button class="btn-delete" onclick="deleteRecord(${index})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </td>
+                `;
+                attendanceTableBody.appendChild(row);
+            });
+        }
+        
+        // Delete record
+        function deleteRecord(index) {
+            if (confirm('Are you sure you want to delete this attendance record?')) {
+                const record = filteredData[index];
+                
+                // Remove from filtered data
+                filteredData.splice(index, 1);
+                
+                // Remove from main data
+                const mainIndex = attendanceData.findIndex(item => 
+                    item.date === record.date);
+                if (mainIndex !== -1) {
+                    attendanceData.splice(mainIndex, 1);
+                }
+                
+                // If deleting today's record, reset todayRecord
+                const today = new Date().toISOString().split('T')[0];
+                if (record.date === today) {
+                    todayRecord = null;
+                    resetButtonStates();
+                }
+                
+                // Save data and update UI
+                saveAttendanceData();
+                populateAttendanceTable();
+                updateSummary();
+                updateTodayStatus();
+                
+                showNotification('Record deleted successfully!');
+            }
+        }
+        
+        // Handle profile picture upload
+        function handleProfilePictureUpload(e) {
+            if (e.target.files.length > 0) {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentUser.profilePicture = e.target.result;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    
+                    // Update user data in localStorage
+                    const userData = loadUserData(currentUser.username);
+                    if (userData) {
+                        userData.profilePicture = e.target.result;
+                        saveUserData(currentUser.username, userData);
+                    }
+                    
+                    // Update profile picture in dashboard if already logged in
+                    if (!dashboard.classList.contains('hidden')) {
+                        userAvatar.innerHTML = `<img src="${currentUser.profilePicture}" alt="Profile Picture">`;
+                    }
+                    
+                    showNotification('Profile picture updated successfully!');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // Handle logout
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                currentUser = null;
+                localStorage.removeItem('currentUser');
+                dashboard.classList.add('hidden');
+                welcomeScreen.classList.remove('hidden');
+                
+                // Reset form
+                loginForm.reset();
+                
+                showNotification('Logged out successfully!');
+            }
+        }
+        
+        // Format date for display
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+        
+        // Format date for input field
+        function formatDateForInput(date) {
+            return date.toISOString().split('T')[0];
+        }
+        
+        // Export to Excel
+        function exportToExcel() {
+            if (filteredData.length === 0) {
+                showNotification('No data to export', 'error');
+                return;
+            }
+            
+            // Prepare data for export
+            const exportData = filteredData.map(record => ({
+                Date: formatDate(record.date),
+                'Morning In': record.morningIn || '--:--',
+                'Morning Out': record.morningOut || '--:--',
+                'Afternoon In': record.afternoonIn || '--:--',
+                'Afternoon Out': record.afternoonOut || '--:--',
+                'Overtime In': record.overtimeIn || '--:--',
+                'Overtime Out': record.overtimeOut || '--:--',
+                'Total Hours': record.totalHours || '--:--',
+                'Overtime': record.overtime || '--:--',
+                'Approval Status': record.approval || 'Pending',
+                'Task Description': record.task || '-'
+            }));
+            
+            // Create worksheet
+            const ws = XLSX.utils.json_to_sheet(exportData);
+            
+            // Create workbook
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Attendance');
+            
+            // Export to file
+            XLSX.writeFile(wb, `attendance_record_${formatDateForInput(new Date())}.xlsx`);
+            showNotification('Excel file downloaded successfully!');
+        }
+        
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
